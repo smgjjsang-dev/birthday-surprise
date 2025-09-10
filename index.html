@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>姊姊生日 🎉</title>
+<style>
+body {
+    background-color: #e6f3ff;
+    color: #333333;
+    font-family: "Arial", sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box; }
+h1 {
+    margin-top: 30px;
+    font-size: 3em;
+    color: #00cfff;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 5px #00cfff; }
+    to { text-shadow: 0 0 20px #00cfff, 0 0 30px #00cfff; }
+}
+#giftBtn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    cursor: pointer;
+    background-color: #0b0b0b;
+    border: 2px solid #00cfff;
+    color: #00cfff;
+    border-radius: 10px;
+}
+#messageBox {
+    margin-top: 30px;
+    font-size: 1.5em;
+    line-height: 2em;
+    min-height: 120px;
+}
+#card {
+    display: none;
+    margin: 30px auto;
+    font-size: 1.2em;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: all 0.8s ease-in-out;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 150, 255, 0.2);
+    border: 1px solid rgba(0, 150, 255, 0.3);
+    line-height: 1.8;
+    color: #2c3e50;
+}
+video {
+    display: none;
+    margin-top: 20px;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>生日 🎉</h1>
+<button id="giftBtn">點我</button>
+
+<!-- Winter 影片 -->
+<video id="cakeVideo" controls>
+  <source src="winter_cake.mov" type="video/quicktime">
+</video>
+
+<div id="messageBox"></div>
+
+<div id="card">
+    <p>今天是你的日子，雖然我不在你身邊，但想把這份小小心意送給你 🩵</p>
+    <p>希望你每天都有好心情，</p>
+    <p>生日快樂，</p>
+    <p>姐姐</p>
+    <p>小斾狗狗會一直唱歌彈吉他</p>
+    <p>給你聽</p>
+    <p>希望你22歲順順利利 平平安安</p>
+    <p>有人欺負你了跟我說 哼哼</p>
+    <p>不嘻嘻也跟我說 我特別會搞耍</p>
+    <p>明明你生日還讓你給我送吃的</p>
+    <p>雖然我很愛吃 嘻嘻 好開心</p>
+
+    <p>我們還有很多時間和機會來了解對方</p>
+    <p>所以</p>
+    <p>遇到彼此是很幸運的事</p>
+    <p>好拉反正我真的不太會寫卡片</p>
+    <p>所以就用程式寫一個裝裝逼</p>
+    <p>希望你會喜歡</p>
+    
+</div>
+
+<audio id="mySong">
+  <source src="my_birthday_song.m4a" type="audio/mp4">
+</audio>
+
+<script>
+const giftBtn = document.getElementById('giftBtn');
+const cakeVideo = document.getElementById('cakeVideo');
+const messageBox = document.getElementById('messageBox');
+const mySong = document.getElementById('mySong');
+const card = document.getElementById('card');
+
+const name = "[李彥儒]";
+const messages = [
+    `生日快樂 ${name} ❤️`,
+    "希望今年你每天都笑笑的 🥰",
+    "我很期待能跟你一起過更多時光 💫",
+    "程式也寫給你，心意也寫給你 😉"
+];
+
+// 點擊按鈕啟動流程
+giftBtn.addEventListener('click', () => {
+    giftBtn.style.display = 'none';
+    cakeVideo.style.display = 'block';
+    cakeVideo.play();
+
+    // 影片結束後播放背景音樂，並開始訊息動畫
+    cakeVideo.onended = async () => {
+        cakeVideo.style.display = 'none';
+        mySong.play(); // 背景循環播放
+        for (let m of messages) {
+            messageBox.innerHTML += `<p>${m}</p>`;
+            await new Promise(r => setTimeout(r, 1800));
+        }
+        // 顯示電子卡片
+        card.style.display = 'block';
+        setTimeout(() => { card.style.opacity = 1; }, 100);
+    };
+});
+</script>
+
+</body>
+</html>
